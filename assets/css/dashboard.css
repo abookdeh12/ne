@@ -1,0 +1,221 @@
+/* --- Dashboard Layout --- */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 480px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card .amount {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.card .description {
+    color: #666;
+    font-size: 14px;
+}
+
+.card .date {
+    background: #f0f0f0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* --- Expense List --- */
+.expense-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.expense-amount {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.btn-add-expense {
+    background: #28a745;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* --- Dashboard Banner Interactive --- */
+.dashboard-banner-container {
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    overflow: hidden; /* لمنع ظهور شريط تمرير عند حركة الصورة */
+}
+
+.dashboard-banner-card {
+    width: 100%;
+    max-width: 450px;
+    height: 280px;
+    background: transparent;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Remove White Border & Keep 3D Shadow */
+    border: none; 
+    box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+    
+    /* Animation: Floating Left to Right */
+    animation: floatSideToSide 8s ease-in-out infinite;
+    transform: perspective(1200px) rotateX(10deg);
+}
+
+@keyframes floatSideToSide {
+    0% { transform: perspective(1200px) rotateX(10deg) translateX(-15%); }
+    50% { transform: perspective(1200px) rotateX(10deg) translateX(15%); }
+    100% { transform: perspective(1200px) rotateX(10deg) translateX(-15%); }
+}
+
+.interactive-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-banner-card {
+        height: 180px;
+        max-width: 80%;
+    }
+    @keyframes floatSideToSide {
+        0% { transform: perspective(1200px) rotateX(10deg) translateX(-10%); }
+        50% { transform: perspective(1200px) rotateX(10deg) translateX(10%); }
+        100% { transform: perspective(1200px) rotateX(10deg) translateX(-10%); }
+    }
+}
+
+/* --- Latest Sales Today - MOBILE SWIPE FIX --- */
+
+.sales-details {
+    background: #ffffff !important;
+    padding: 20px !important;
+    border-radius: 15px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+    margin-top: 20px !important;
+    
+    /* CRITICAL: Contain everything within the white box */
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important; 
+    box-sizing: border-box !important;
+    position: relative !important;
+    display: block !important;
+    clear: both !important;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-header h2 {
+    font-size: 1.25rem;
+    color: #333;
+    margin: 0;
+    font-weight: bold;
+}
+
+/* CRITICAL: The wrapper is the one that allows swiping */
+.table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important; 
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important; 
+    border: 1px solid #f0f0f0 !important;
+    border-radius: 10px !important;
+    display: block !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+}
+
+.sales-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    min-width: 800px !important; /* Forces the table to be wider than the phone screen */
+    margin: 0 !important;
+    table-layout: auto !important;
+}
+
+.sales-table th, .sales-table td {
+    padding: 15px 12px !important;
+    text-align: left !important;
+    border-bottom: 1px solid #f7fafc !important;
+    white-space: nowrap !important; /* Keep text on one line so swipe is clean */
+}
+
+.sales-table th {
+    background: #f8faff !important;
+    color: #667eea !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+}
+
+.sales-table td {
+    font-size: 14px !important;
+    color: #4a5568 !important;
+    background: transparent !important;
+}
+
+/* Note column: allow wrap inside its wide cell */
+.sales-table td:last-child {
+    white-space: normal !important;
+    min-width: 250px !important;
+    color: #718096 !important;
+}
+
+@media (max-width: 768px) {
+    .sales-details {
+        padding: 15px 10px !important;
+    }
+    
+    .section-header {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 10px !important;
+    }
+    
+    .btn-export {
+        width: 100% !important;
+        display: block !important;
+    }
+}
